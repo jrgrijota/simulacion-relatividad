@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatividad especial: lo que se mide — Simulación para 2.º de Bachillerato</title>
+<!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+<meta name="description" content="Simulación de relatividad especial para 2.º de Bachillerato: Michelson-Morley y los postulados de Einstein, reloj de luz y dilatación del tiempo, muones y contracción de la longitud, energía relativista de un electrón acelerado, relatividad de la simultaneidad y gemelos con diagrama espacio-tiempo.">
+<link rel="canonical" href="https://simulaciencia.es/simulaciones/relatividad/">
+<link rel="stylesheet" href="css/relatividad.css?v=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="js/estadisticas.js" data-sim="sim-relatividad"></script>
+</head>
+<body>
+<svg id="defs" width="0" height="0" aria-hidden="true" style="position:absolute"></svg>
+<div id="app">
+  <header class="cab">
+    <span class="sello-aqui" id="sello-aqui"></span>
+    <h1>Relatividad especial</h1>
+    <div class="seg" id="modos" role="group" aria-label="Modo"></div>
+    <span class="etq" title="Física de 2.º de Bachillerato">2.º Bach</span>
+    <div class="der">
+      <button type="button" class="ico" data-a="enlace" title="Copiar un enlace que abre la simulación tal como está ahora, con lo tapado tapado" aria-label="Enlace para clase"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></button>
+      <button type="button" class="ico" data-a="ayuda" title="Cómo se usa y teclas" aria-label="Ayuda"><b>?</b></button>
+      <button type="button" class="ico" data-a="reinicia" title="Volver a empezar este modo, con todo tapado" aria-label="Reiniciar el modo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></button>
+      <button type="button" class="ico" data-a="ajustes" title="Ajustes: cámara lenta" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <button type="button" class="ico solo-ancho" data-a="completa" title="Pantalla completa" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </header>
+  <div class="barra" id="barra"></div>
+  <main class="red">
+    <section class="pan vis" id="p-vis" aria-label="Escena"><div id="vis"><div id="vis-f"></div><div id="vis-d"></div></div></section>
+    <section class="pan" id="p-man"><div class="pc"><h2 id="t-man"></h2><span id="n-man"></span></div><div class="cuerpo" id="man"></div></section>
+    <section class="pan" id="p-dia"><div class="pc"><h2 id="t-dia"></h2><span class="pcd"><span id="n-dia"></span><button type="button" class="ampb" data-a="amp:1" title="Ampliar la gráfica" aria-label="Ampliar la gráfica"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></span></div><div class="des"><div id="dia"></div></div></section>
+    <section class="pan" id="p-ext"><div class="pc"><h2 id="t-ext"></h2><span id="n-ext"></span></div><div class="cuerpo" id="ext"></div></section>
+    <section class="pan" id="p-cu"><div class="pc"><h2>La cuenta</h2><span id="n-cu"></span></div><div class="cuerpo" id="cu"></div></section>
+    <section class="pan" id="p-pi"><div class="pc"><h2 id="t-pi">Vota y comprueba</h2><span id="n-pi"></span></div><div class="pien" id="pi"></div></section>
+    <section class="pan" id="amp" hidden aria-label="Gráfica ampliada"></section>
+  </main>
+  <div id="aviso" role="status" hidden></div>
+  <div id="voz" class="sr" role="status" aria-live="polite"></div>
+</div>
+
+<dialog id="dlg" class="dlg"><h2 id="dlg-t"></h2><div class="dlg-c" id="dlg-c"></div><form method="dialog"><button class="btn pri">Cerrar</button></form></dialog>
+
+<script src="js/base.js?v=1"></script>
+<script src="js/luz.js?v=1"></script>
+<script src="js/muones.js?v=1"></script>
+<script src="js/energia.js?v=1"></script>
+<script src="js/gemelos.js?v=1"></script>
+<script src="js/arranque.js?v=1"></script>
+<script src="js/sello.js" data-contenedor="#sello-aqui" data-esquina="tl"></script>
+</body>
+</html>
